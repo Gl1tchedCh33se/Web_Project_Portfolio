@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Portfolio | Mordo, Matthew, Iqbal, Rahman</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Basic reset and frame styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+        
+        .frame-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        
+        .nav-frame {
+            height: 70px;
+            background: linear-gradient(90deg, #1a1a1a 0%, #2d0b5a 100%);
+            border-bottom: 2px solid #8a2be2;
+        }
+        
+        .main-frame {
+            flex: 1;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="frame-container">
+        <!-- Navigation Frame -->
+        <iframe src="nav.html" class="nav-frame" frameborder="0" scrolling="no"></iframe>
+        
+        <!-- Main Content Frame -->
+        <iframe src="home.html" name="main-frame" class="main-frame" frameborder="0"></iframe>
+    </div>
+</body>
+</html>

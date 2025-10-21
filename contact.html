@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Team Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
+            
+            <div class="form-container">
+                <form id="contactForm" onsubmit="validateForm(); return false;">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-control" placeholder="Enter the subject">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Service Type</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="web-dev" name="service" value="web-development">
+                                <label for="web-dev">Web Development</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="mobile-dev" name="service" value="mobile-development">
+                                <label for="mobile-dev">Mobile Development</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="design" name="service" value="design">
+                                <label for="design">UI/UX Design</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Additional Services Needed</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="consulting" name="additional-services" value="consulting">
+                                <label for="consulting">Consulting</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="maintenance" name="additional-services" value="maintenance">
+                                <label for="maintenance">Maintenance</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="hosting" name="additional-services" value="hosting">
+                                <label for="hosting">Hosting</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Project Budget</label>
+                        <select id="budget" class="form-control">
+                            <option value="">Select a budget range</option>
+                            <option value="under-1k">Under $1,000</option>
+                            <option value="1k-5k">$1,000 - $5,000</option>
+                            <option value="5k-10k">$5,000 - $10,000</option>
+                            <option value="10k-plus">$10,000+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" class="form-control" placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Create a Password (for account)</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter a password">
+                    </div>
+                    
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Team Portfolio. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form validation
+        function validateForm() {
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            
+            let isValid = true;
+            
+            if (name.value.trim() === '') {
+                alert('Name is required');
+                name.focus();
+                isValid = false;
+            } else if (email.value.trim() === '') {
+                alert('Email is required');
+                email.focus();
+                isValid = false;
+            } else if (!isValidEmail(email.value)) {
+                alert('Please enter a valid email');
+                email.focus();
+                isValid = false;
+            } else if (message.value.trim() === '') {
+                alert('Message is required');
+                message.focus();
+                isValid = false;
+            }
+            
+            if (isValid) {
+                alert('Thank you for your message! We will get back to you soon.');
+                document.getElementById('contactForm').reset();
+            }
+            
+            return false; // Prevent form submission for demo
+        }
+        
+        function isValidEmail(email) {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
+    </script>
+</body>
+</html>
